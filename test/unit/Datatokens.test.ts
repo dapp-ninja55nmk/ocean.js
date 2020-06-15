@@ -1,5 +1,5 @@
 import { assert } from 'chai'
-import { TestContractHandler } from './TestContractHandler'
+import { TestContractHandler } from '../TestContractHandler'
 import { DataTokens } from '../../src/datatokens/Datatokens'
 
 const Web3 = require('web3')
@@ -49,7 +49,6 @@ describe('DataTokens', () => {
             await datatoken.transfer(tokenAddress, spender, tokenAmount, minter)
             balance = await datatoken.balance(tokenAddress, spender)
             assert(balance.toString() === tokenAmount.toString())
-
         })
 
         it('should approve Datatokens to spend', async () => {
@@ -61,6 +60,5 @@ describe('DataTokens', () => {
             minter = await datatoken.balance(tokenAddress, spender)
             assert(balance.toString() === tokenAmount.toString())
         })
-
     })
 })
